@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="public/favicon.svg" alt="Glowify logo" width="72" height="72">
+  <img src="public/glowify-logo.svg" alt="Glowify logo" width="280" height="77">
 </p>
-
-<h1 align="center">Glowify</h1>
 
 <p align="center">
   <strong>Your skin. Your rhythm. A little more glow.</strong><br>
