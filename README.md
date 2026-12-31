@@ -1,61 +1,70 @@
-<<<<<<< Updated upstream
+<p align="center">
+  <img src="public/favicon.svg" alt="Glowify logo" width="72" height="72">
+</p>
 
-=======
-# Glowify
+<h1 align="center">Glowify</h1>
 
-### A more thoughtful way to care for your skin
+<p align="center">
+  <strong>Your skin. Your rhythm. A little more glow.</strong><br>
+  A skincare and wellness companion for learning about your skin and building thoughtful routines.
+</p>
 
-Glowify is a skincare and wellness companion that brings skin-care learning, personal tracking, and tailored guidance together in one place. Explore your routine, learn about ingredients, and keep useful skin and wellness information close at hand.
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white">
+  <img alt="Supabase" src="https://img.shields.io/badge/Supabase-auth%20%26%20data-3FCF8E?style=flat-square&logo=supabase&logoColor=white">
+  <img alt="Python" src="https://img.shields.io/badge/Python-API-3776AB?style=flat-square&logo=python&logoColor=white">
+</p>
 
-> **A note on health:** Glowify is for educational and general wellness purposes only. Its suggestions and AI-generated content are not medical advice, diagnosis, or treatment. For medical concerns, consult a qualified healthcare professional.
+<p align="center">
+  <a href="#-what-you-can-do">Explore features</a> ·
+  <a href="#-get-started">Get started</a> ·
+  <a href="#-project-layout">Project layout</a>
+</p>
 
 ---
 
-## What you can do
+> **A note on health**  
+> Glowify is for educational and general wellness purposes. Its content is not medical advice and does not diagnose, treat, or prevent any condition. Please consult a qualified healthcare professional about health concerns.
 
-- **Explore your dashboard** for skincare and wellness information.
-- **Use the face scanner** to capture an image or upload one and view the app's skin-analysis experience.
-- **Take a skin-health quiz** with questions tailored to a selected focus area and profile.
-- **Learn about chemicals and vitamins** relevant to skincare.
-- **Track health details**, including period-start dates and estimated cycle dates.
-- **Manage your profile** and sign in with Supabase authentication.
-- **Try GlowPlay** and the in-app skincare chatbot.
+## ✨ What you can do
 
-Some experiences depend on your Supabase project or AI configuration. Face scanning should not be treated as a clinically validated diagnostic tool.
+|  |  |
+|:---|:---|
+| 📸 **Face scanner** | Capture or upload an image and explore the app's skin-analysis experience. |
+| 🧠 **Skin-health quiz** | Explore questions tailored to a selected focus area and profile. |
+| 🧴 **Ingredient guide** | Learn about skincare chemicals and vitamins. |
+| 💚 **Wellness tracking** | Keep health details and period-start dates together. |
+| 📊 **Personal dashboard** | Find your skincare tools and information in one place. |
+| 🎮 **GlowPlay & chatbot** | Discover the app's playful and conversational experiences. |
 
-## A look inside
+*Some features rely on your Supabase project or optional AI configuration. Face-scanner results are for exploration only, not a clinically validated assessment.*
+
+## 🌿 The experience
 
 ```mermaid
 flowchart LR
-    U[You] --> W[Glowify web app]
-    W --> D[Dashboard and skincare tools]
-    W --> S[Supabase authentication and data]
-    W --> B[Flask API]
-    B --> G[Groq-powered quiz generation]
+    You --> Glowify[Glowify web app]
+    Glowify --> Tools[Dashboard · quiz · scanner · wellness]
+    Glowify --> Supabase[Supabase authentication and data]
+    Glowify -. optional .-> API[Flask quiz API]
+    API -. AI quiz generation .-> Groq[Groq]
 ```
 
-The web app is built with React, TypeScript, and Vite. Supabase provides authentication and data access; the optional Flask service powers the skin quiz API using Groq.
+### Built with
 
-## Tech stack
+**React · TypeScript · Vite** for the web app, with **Tailwind CSS**, **Framer Motion**, **Lucide**, **React Router**, and **Recharts**. **Supabase** provides authentication and data access. An optional **Python / Flask** service provides quiz endpoints and can use **Groq** for AI-generated questions.
 
-| Area | Technologies |
-| --- | --- |
-| Web app | React 18, TypeScript, Vite |
-| UI | Tailwind CSS, custom CSS, Lucide icons, Framer Motion |
-| Charts and routing | Recharts, React Router |
-| Authentication and data | Supabase |
-| Quiz API | Python, Flask, Flask-CORS, Groq |
+## 🚀 Get started
 
-## Get started
+### Before you begin
 
-### Prerequisites
+- [Node.js](https://nodejs.org/) and npm
+- A [Supabase](https://supabase.com/) project for authentication and data-backed features
+- Python 3 and a [Groq API key](https://console.groq.com/keys) only if you want the optional AI quiz API
 
-- Node.js and npm
-- Python 3 for the optional Flask API
-- A Supabase project for sign-in and Supabase-backed features
-- A Groq API key if you want to run AI quiz generation
-
-### 1. Install web-app dependencies
+### 1. Install and configure the web app
 
 From the project root:
 
@@ -63,53 +72,45 @@ From the project root:
 npm install
 ```
 
-### 2. Configure Supabase
-
-Create a `.env.local` file in the project root:
+Create `.env.local` in the project root and add your Supabase project details:
 
 ```env
 VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-Use the URL and **anon/public** key from your Supabase project settings. Configure the database tables and access policies expected by the app before using Supabase-backed profile and tracking features.
+Use the Supabase **anon/public** key, and configure the database tables and access policies the app expects.
 
-> Variables prefixed with `VITE_` are included in browser-facing app code. Never put a Supabase `service_role` key, Groq secret, or other private credential in a `VITE_` variable.
+> Anything prefixed with `VITE_` is exposed to the browser. Never put a Supabase `service_role` key, Groq secret, or other private credential in a `VITE_` variable.
 
-### 3. Start the web app
+Start the web app:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
+Open the local address printed by Vite (typically `http://localhost:5173`).
 
-### 4. Set up the optional quiz API
+### 2. (Optional) Start the quiz API
 
-In a second terminal, move into `backend` and create a virtual environment:
+In another terminal:
 
 ```bash
 cd backend
 python -m venv .venv
 ```
 
-Activate it, then install the Python dependencies:
+Activate the virtual environment and install dependencies:
 
-**Windows PowerShell**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-**macOS / Linux**
+| Windows PowerShell | macOS / Linux |
+|:---|:---|
+| `.\.venv\Scripts\Activate.ps1` | `source .venv/bin/activate` |
 
 ```bash
-source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create `backend/.env` and add your server-side Groq key:
+Create `backend/.env` for the server-side Groq key:
 
 ```env
 GROQ_API_KEY=your-groq-api-key
@@ -121,70 +122,63 @@ Run the API from the `backend` directory:
 python server.py
 ```
 
-The API listens on `http://localhost:5000`. The quiz UI uses these endpoints:
+It listens on `http://localhost:5000`. The quiz interface uses:
 
-| Method | Endpoint | Purpose |
-| --- | --- | --- |
-| `GET` | `/api/quiz-focus-areas` | List quiz focus areas |
-| `POST` | `/api/generate-skin-quiz` | Generate a quiz for the selected profile |
-| `POST` | `/api/evaluate-skin-quiz` | Evaluate quiz answers |
+| Method | Route | What it does |
+|:---:|:---|:---|
+| `GET` | `/api/quiz-focus-areas` | Returns available quiz topics |
+| `POST` | `/api/generate-skin-quiz` | Generates questions for a profile |
+| `POST` | `/api/evaluate-skin-quiz` | Evaluates submitted answers |
 
-The backend includes fallback quiz behavior if AI generation fails. Keep the Groq key in `backend/.env`; do not commit it.
+The API has fallback quiz behavior if AI generation is unavailable. Keep `backend/.env` private and out of version control.
 
-## Available scripts
+## 🧰 Handy commands
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
+| Command | Result |
+|:---|:---|
+| `npm run dev` | Start the local development server |
 | `npm run build` | Type-check and create a production build |
-| `npm run preview` | Preview the production build locally |
+| `npm run preview` | Preview the production build |
 | `npm run lint` | Run ESLint |
 
-## Project structure
+## 🗂️ Project layout
 
 ```text
 Glowify/
 ├── backend/
 │   ├── requirements.txt
 │   └── server.py
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── Chatbot.tsx
-│   │   ├── ChemicalDetails.tsx
-│   │   ├── Dashboard.tsx
-│   │   ├── FaceScanner.tsx
-│   │   ├── GlowPlay.tsx
-│   │   ├── HealthDetails.tsx
-│   │   ├── Login.tsx
-│   │   ├── Profile.tsx
-│   │   └── Quiz.tsx
-│   ├── lib/
-│   │   └── supabaseClient.ts
-│   ├── styles/
-│   ├── App.tsx
-│   └── main.tsx
-├── package.json
-└── README.md
+├── public/                 # Static assets and app icons
+└── src/
+    ├── components/         # Dashboard, scanner, quiz, profile, and more
+    ├── lib/                 # Supabase client
+    ├── styles/
+    ├── App.tsx
+    └── main.tsx
 ```
 
-## Troubleshooting
+## 🪄 A few helpful notes
 
-- **Supabase sign-in or data isn't working:** Check the values in `.env.local`, restart Vite after changing environment variables, and verify your Supabase schema and access policies.
-- **Quiz focus areas don't load:** Start the Flask API in a second terminal and confirm it is available at `http://localhost:5000`.
-- **AI quiz generation isn't available:** Check that `GROQ_API_KEY` is set in `backend/.env`, then restart the Flask API. The quiz API can fall back to locally generated questions.
-- **Camera access is blocked:** Allow camera access in your browser. Camera APIs generally require `localhost` or a secure HTTPS origin.
+- **Supabase won't connect?** Check `.env.local`, restart Vite after editing it, and verify your Supabase tables and access policies.
+- **Quiz topics won't load?** Start the optional Flask API in a second terminal and check `http://localhost:5000`.
+- **Camera access is blocked?** Allow camera access in your browser. Camera APIs generally need `localhost` or a secure HTTPS origin.
+- **AI questions aren't generating?** Confirm `GROQ_API_KEY` is in `backend/.env`, then restart the API. Fallback questions are available when AI generation fails.
 
-## Contributing
+## 🤝 Contributing
 
-Contributions and suggestions are welcome. For a change:
+Ideas and improvements are welcome. For a change, create a branch, make your update, and run:
 
-1. Fork the repository and create a branch for your work.
-2. Install dependencies and configure the services needed for the area you are changing.
-3. Run `npm run lint` and `npm run build`.
-4. Open a pull request with a concise description of the change and how you verified it.
+```bash
+npm run lint
+npm run build
+```
 
-## License
+Then open a pull request with a short summary and how you tested it.
 
-No license has been specified in this repository yet.
->>>>>>> Stashed changes
+## 📄 License
+
+No license has been specified for this repository yet.
+
+<p align="center">
+  <sub>Made with care for more thoughtful skincare routines ✨</sub>
+</p>
