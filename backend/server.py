@@ -23,7 +23,15 @@ recent_questions = {}
 def generate_skin_quiz():
     """Generate AI-powered skin and health quiz questions based on user profile"""
     try:
-        data = request.get_json()
+        # Validate that the request has JSON data
+        if not request.is_json:
+            return jsonify({'error': 'Request must be JSON'}), 400
+        
+        data = request.get_json(force=True, silent=False)
+        
+        if data is None:
+            return jsonify({'error': 'Invalid JSON in request body'}), 400
+            
         print("Received request:", data)
         
         focus_area = data.get('focus_area', 'general')
@@ -31,6 +39,12 @@ def generate_skin_quiz():
         gender = data.get('gender', 'female')
         skin_type = data.get('skin_type', 'normal')
         num_questions = data.get('num_questions', random.randint(3, 5))
+        
+        # Validate age is a valid number
+        try:
+            age = str(int(age))
+        except (ValueError, TypeError):
+            return jsonify({'error': f'Invalid age value: {age}. Must be a number.'}), 400
         
         # Create a unique session ID to track questions
         session_id = f"{gender}_{age}_{skin_type}_{focus_area}_{int(time.time())}"
@@ -309,13 +323,28 @@ def generate_varied_fallback_quiz(age, gender, skin_type, focus_area, num_questi
 def evaluate_skin_quiz():
     """Evaluate quiz answers and provide personalized recommendations"""
     try:
-        data = request.get_json()
+        # Validate that the request has JSON data
+        if not request.is_json:
+            return jsonify({'error': 'Request must be JSON'}), 400
+        
+        data = request.get_json(force=True, silent=False)
+        
+        if data is None:
+            return jsonify({'error': 'Invalid JSON in request body'}), 400
+        
         questions = data.get('questions', [])
         answers = data.get('answers', [])
         age = data.get('age', '25')
         gender = data.get('gender', 'female')
         skin_type = data.get('skin_type', 'normal')
         focus_area = data.get('focus_area', 'general')
+        
+        # Validate required fields
+        if not questions or not answers:
+            return jsonify({'error': 'Missing questions or answers in request'}), 400
+        
+        if len(questions) != len(answers):
+            return jsonify({'error': 'Number of questions and answers must match'}), 400
         
         results = []
         score = 0
@@ -399,6 +428,20 @@ def get_focus_areas():
         {"id": "health", "name": "🏃‍♀️ Lifestyle & Health", "icon": "🌿", "description": "Diet, sleep, stress, and skin connection"}
     ]
     return jsonify(focus_areas)
+
+# Global error handlers
+@app.errorhandler(400)
+def bad_request(error):
+    return jsonify({'error': 'Bad Request: Invalid JSON or missing required fields'}), 400
+
+@app.errorhandler(404)
+def not_found(error):
+    return jsonify({'error': 'Endpoint not found'}), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    print(f"Internal server error: {error}")
+    return jsonify({'error': 'Internal server error. Check server logs.'}), 500
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000, host='0.0.0.0')
